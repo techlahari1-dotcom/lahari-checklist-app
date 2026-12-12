@@ -1,0 +1,27 @@
+LAHARI CHECKLIST - APK BANANE KE STEPS (Windows)
+
+A. Ek baar ka setup
+ 1. Node.js LTS install karo (nodejs.org, version 20 ya upar). Install ke baad PC restart karo.
+ 2. Android Studio kholo. Pehli baar "Standard" setup chuno, wo SDK khud download karega (thoda time lagta hai).
+ 3. Is folder (lahari-app) ko Desktop par unzip karo.
+
+B. APK banana
+ 4. Folder mein address bar mein cmd likh kar Enter karo (terminal khulega).
+ 5. Ye commands ek-ek karke chalao:
+      npm install
+      npx cap add android
+      npx cap sync
+      npx cap open android
+ 6. Android Studio khulega. Neeche "Gradle sync" poora hone do (pehli baar 5-15 minute).
+ 7. Menu: Build > Build Bundle(s) / APK(s) > Build APK(s)
+ 8. Neeche "locate" par click karo. File yahan milegi:
+      android/app/build/outputs/apk/debug/app-debug.apk
+ 9. Ye APK phone mein bhejo (WhatsApp/Drive/USB) aur install karo.
+    Phone mein "Install unknown apps" allow karna padega.
+
+C. Web page badalne par
+ - www/index.html replace karo, phir:  npx cap sync
+ - Android Studio mein dobara Build APK karo.
+
+D. Sabko dene wali final APK (release)
+ - Build > Generate Signed App Bundle / APK > APK > keystore banao (file aur password SAHI SE SAMBHAL KE RAKHO, kho gaya to update nahi ho payega) > release.

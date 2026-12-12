@@ -1,0 +1,6 @@
+{
+  "appId": "com.lahari.checklist",
+  "appName": "Lahari Checklist",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
