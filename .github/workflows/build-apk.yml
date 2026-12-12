@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -24,3 +26,10 @@ jobs:
         with:
           name: Lahari-Checklist-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish APK as a release (easy download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Lahari-Checklist.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest Lahari-Checklist.apk --title "Lahari Checklist APK (latest)" --notes "Install Lahari-Checklist.apk on the phone."
